@@ -1,0 +1,6 @@
+# build outputs (make, make lib, make document)
+/Objects/
+/libUtilities.a
+/tester.exe
+/Documents/doxygen/
+/Documents/rdoc/

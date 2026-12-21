@@ -66,23 +66,34 @@ The escape codes of a terminal (`scrClear`, `fontRed`, ...) are in `MyConsole.h`
 | RecCtrl_copy         | |
 | RecCtrl_get          | |
 
+## Files
+
+| Path | Contents |
+| --- | --- |
+| `Include/MyUtilities.h`, `Source/MyUtilities.c` | C library for microcontrollers (C90, `stdlib.h` and `string.h` only) |
+| `Include/Entity.hpp`, `Source/Entity.cpp` | C++ classes for microcontrollers (C headers only, no C++ library) |
+| `Include/EntityPC.hpp` | C++ classes for a PC (threads and timers of the C++ library) |
+| `Include/MyConsole.h`, `Source/MyConsole.c` | escape codes of a terminal (PC) |
+| `tools/` | code generators: `DataRecord.sh` and `DataRecord*.rb` (data records from an Excel sheet), `mkMaskTable.rb` |
+| `test/` | `test.cpp` (the test application) and its data (`DataRecord.xls`, `ReDefine.h`) |
+| `Objects/` | build outputs, also the code generated from `test/DataRecord.xls` (not in git) |
+
 ## Build
 
-* Linux
+* Linux, MSYS2
 ~~~
- # make all
-~~~
-
-* MSYS2
-~~~
- # make all
+ # make            # tester.exe (the test), then ./tester.exe
+ # make lib        # libUtilities.a
+ # make document   # Documents/doxygen, Documents/rdoc
 ~~~
 
-* AVR
+* Microcontrollers: add the files to the project of the microcontroller (`Include/` in the include path).
+  Checked with avr-gcc (AVR) and arm-none-eabi-gcc (ARM Cortex-M); 78K0R is not checked yet.
 
-* ARM (cortex m)
-
-* 78K0R
+* Data records from an Excel sheet (in the output directory):
+~~~
+ # bash ../tools/DataRecord.sh all ../test/DataRecord.xls -I ../Include -I ../test
+~~~
 
 ## Environments
 

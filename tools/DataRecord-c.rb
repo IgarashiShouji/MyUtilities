@@ -4,7 +4,7 @@
 先頭のコメント部分はファイルの説明として扱う。
 =end
 
-require 'DataRecord.rb'
+require_relative 'DataRecord'
 
 
 class DataRecordCTable < DataRecord

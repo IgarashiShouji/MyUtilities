@@ -2,15 +2,47 @@
 
 =begin rdoc
 先頭のコメント部分はファイルの説明として扱う。
+
+データレコードのシート（.xlsx）を読むクラス。ekit（https://github.com/IgarashiShouji/emb-kit）の
+mruby と OpenXLSX で動く。ほかのスクリプトの前に読み込む：
+
+  ekit run tools/DataRecord.rb,tools/DataRecord-h.rb DataRecord.xlsx [--prefix=...] [--attr=...]
+
+このファイルだけを実行すると、シートの内容を表示する：ekit run tools/DataRecord.rb DataRecord.xlsx
 =end
 
-require 'spreadsheet'
+# the arguments of the command line (ekit: Core.args)
+ARGV = Core.args.dup unless Object.const_defined?(:ARGV)
+
+# true in the script that ekit runs last (ekit run lib.rb,main.rb: main.rb), as $0 == __FILE__ of Ruby
+def data_record_main?(file)
+  last = Core.opts['mruby-script'].to_s.split(',').last.to_s
+  File.basename(last) == File.basename(file)
+end
+
+# a sheet of an .xlsx book read with OpenXLSX of ekit: sheet[row, column], counted from 0 (as the
+# spreadsheet gem did); nil for an empty cell
+class DataSheet
+  def initialize(xls)
+    @xls = xls
+  end
+
+  def [](row, column)
+    name = ''
+    col  = column + 1
+    while 0 < col
+      col -= 1
+      name = (65 + (col % 26)).chr + name
+      col /= 26
+    end
+    @xls.cell(name + (row + 1).to_s)
+  end
+end
 
 # analisys class of data sheet
 class DataRecord
   # constructor
   def initialize()
-    @mtx = Mutex.new
     @prefix = ""
     @attr = ""
     @no_struct = false
@@ -52,22 +84,18 @@ class DataRecord
   end
 
   def readParameter(readBook)
-    readSheet = readBook.worksheet('Data')
+    readSheet = readBook
     # get data list
     for row in @data_row..65535 do
       tmp = nil
-      @mtx.synchronize do
-        tmp = readSheet[row, 1]
-      end
+      tmp = readSheet[row, 1]
       if nil != tmp then
         item = String.new(tmp)
         if(item =~ /[^0-9a-zA-Z_]/)
           printf("Data Sheets (%d, B): \"%s\" is ignore string parameter name\n", (row + 1), item)
           exit -1
         end
-        @mtx.synchronize do
-          tmp = readSheet[row, 2]
-        end
+        tmp = readSheet[row, 2]
         case tmp
         when "uint32" then
           @param_uint32[row] = item
@@ -90,16 +118,12 @@ class DataRecord
           printf("Data Sheets (%d, C): \"%s\" is parameter type error \n", (row + 1), tmp)
           exit -1
         end
-        @mtx.synchronize do
-          tmp = readSheet[row, 3]
-        end
+        tmp = readSheet[row, 3]
         if nil != tmp then
           item = String.new(tmp.to_s)
           @initval[row] = item
         end
-        @mtx.synchronize do
-          tmp = readSheet[row, 4]
-        end
+        tmp = readSheet[row, 4]
         if nil != tmp then
           item = String.new(tmp)
           if(item =~ /[^0-9a-zA-Z_\+]/)
@@ -108,9 +132,7 @@ class DataRecord
           end
           @alias[row] = item
         end
-        @mtx.synchronize do
-          tmp = readSheet[row, 5]
-        end
+        tmp = readSheet[row, 5]
         if nil != tmp then
           item = String.new(tmp.to_s)
           @p_str[row] = item
@@ -122,12 +144,10 @@ class DataRecord
   end
 
   def readRecord(readBook)
-    readSheet = readBook.worksheet('Data')
+    readSheet = readBook
     for column in @data_column..65535 do
       tmp = nil
-      @mtx.synchronize do
-        tmp = readSheet[0, column]
-      end
+      tmp = readSheet[0, column]
       if nil != tmp then
         item = String.new(tmp)
         if(item =~ /[^0-9a-zA-Z_]/)
@@ -148,7 +168,7 @@ class DataRecord
 
   def readRecordParam(readBook)
     recParam = Hash.new
-    readSheet = readBook.worksheet('Data')
+    readSheet = readBook
     param = getPramList()
     (@rec.keys).each do |column|
       rec_name = @rec[column]
@@ -156,9 +176,7 @@ class DataRecord
       recParam[rec_name] = item
       (param.keys).each do |row|
         tmp = nil
-        @mtx.synchronize do
-          tmp = readSheet[row, column]
-        end
+        tmp = readSheet[row, column]
         if nil != tmp then
           item[tmp] = param[row]
         end
@@ -169,16 +187,14 @@ class DataRecord
 
   def readGroupRec(readBook)
     grpRec = Hash.new
-    readSheet = readBook.worksheet('Data')
+    readSheet = readBook
     (@group.keys).each do |row|
       item = Hash.new
       grpRec[@group[row]] = item
       (@rec.keys).each_with_index do |key, offset|
         column = @group_column + offset
         tmp = nil
-        @mtx.synchronize do
-          tmp = readSheet[row, column]
-        end
+        tmp = readSheet[row, column]
         if nil != tmp then
           item[key] = tmp
         end
@@ -187,25 +203,18 @@ class DataRecord
     return grpRec
   end
 
-  # read data sheet
+  # read data sheet (the sheet "Data" of an .xlsx book)
   def read(readName)
-    readBook = Spreadsheet.open(readName)
-    th1 = Thread.new do
-      readParameter(readBook)
+    xls = OpenXLSX.new
+    xls.open(readName) do
+      xls.sheet('Data') do
+        readBook = DataSheet.new(xls)
+        readParameter(readBook)
+        readRecord(readBook)
+        @recParam  = readRecordParam(readBook)
+        @grpRecord = readGroupRec(readBook)
+      end
     end
-    th2 = Thread.new do
-      readRecord(readBook)
-    end
-    th1.join
-    th2.join
-    th1 = Thread.new do
-      @recParam = readRecordParam(readBook)
-    end
-    th2 = Thread.new do
-      @grpRecord = readGroupRec(readBook)
-    end
-    th1.join
-    th2.join
   end
   def getFloat()
     return @param_float
@@ -344,7 +353,7 @@ class DataRecord
   end
 end
 
-if $0 == __FILE__ then
+if data_record_main?(__FILE__) then
   if !File.exist?(ARGV[0]) then
     print "File Not Found!"
     exit -1

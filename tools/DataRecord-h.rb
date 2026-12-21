@@ -4,7 +4,7 @@
 先頭のコメント部分はファイルの説明として扱う。
 =end
 
-require_relative 'DataRecord'
+# DataRecord.rb is read before this file: ekit run tools/DataRecord.rb,tools/DataRecord-h.rb ...
 
 
 class DataRecordCHeader < DataRecord
@@ -219,7 +219,7 @@ class DataRecordCHeader < DataRecord
   end
 end
 
-if $0 == __FILE__ then
+if data_record_main?(__FILE__) then
   if !File.exist?(ARGV[0]) then
     print "File Not Found!"
     exit -1

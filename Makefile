@@ -10,14 +10,19 @@
 # Include/   headers: MyUtilities.h (C), Entity.hpp (C++, C headers only), EntityPC.hpp (PC),
 #            MyConsole.h (escape codes of a terminal)
 # Source/    sources of the library
-# tools/     code generators (DataRecord*.rb, DataRecord.sh, mkMaskTable.rb); Ruby gem spreadsheet
-# test/      test.cpp and its data (DataRecord.xls, ReDefine.h); embedded.sh / embedded.cpp
-# Objects/   build outputs, also the code generated from test/DataRecord.xls
+# tools/     code generators (DataRecord*.rb, DataRecord.sh: run with ekit; mkMaskTable.rb: Ruby)
+# test/      test.cpp and its data (DataRecord.xlsx, ReDefine.h); embedded.sh / embedded.cpp
+# Objects/   build outputs, also the code generated from test/DataRecord.xlsx
+#
+# EKIT       ekit (https://github.com/IgarashiShouji/emb-kit) for the code generators, e.g.
+#            make EKIT=/path/to/ekit (default: ekit in PATH)
 #
 TARGET=tester.exe
 CFLAGS=-g -ansi --input-charset=UTF-8 --exec-charset=UTF-8 -I ./ -I ./Include -pipe -O3 -march=native
 CPPFLAGS=$(CFLAGS) -std=c++17
 OBJ=Objects
+EKIT?=ekit
+export EKIT
 
 ifdef CROSSDEV
 CC=$(CROSSDEV)-gcc
@@ -71,20 +76,20 @@ $(OBJ)/Entity.o: Source/Entity.cpp Include/Entity.hpp Include/MyUtilities.h
 $(OBJ)/MyUtilities.o: Source/MyUtilities.c Include/MyUtilities.h
 $(OBJ)/MyConsole.o: Source/MyConsole.c Include/MyConsole.h
 
-# the data records of the test, generated from test/DataRecord.xls
+# the data records of the test, generated from test/DataRecord.xlsx with ekit
 DR_TOOLS = tools/DataRecord.sh tools/DataRecord.rb tools/DataRecord-h.rb tools/DataRecord-c.rb tools/DataRecord-mkAlias.rb
 
-$(OBJ)/DataRecord.hpp: test/DataRecord.xls $(DR_TOOLS) | $(OBJ)
-	cd $(OBJ) && bash ../tools/DataRecord.sh hpp ../test/DataRecord.xls
+$(OBJ)/DataRecord.hpp: test/DataRecord.xlsx $(DR_TOOLS) | $(OBJ)
+	cd $(OBJ) && bash ../tools/DataRecord.sh hpp ../test/DataRecord.xlsx
 
-$(OBJ)/DataRecord.cpp: test/DataRecord.xls $(DR_TOOLS) | $(OBJ)
-	cd $(OBJ) && bash ../tools/DataRecord.sh cpp ../test/DataRecord.xls
+$(OBJ)/DataRecord.cpp: test/DataRecord.xlsx $(DR_TOOLS) | $(OBJ)
+	cd $(OBJ) && bash ../tools/DataRecord.sh cpp ../test/DataRecord.xlsx
 
 $(OBJ)/DataRecord.o: $(OBJ)/DataRecord.cpp $(OBJ)/DataRecord.hpp
 	$(CPP) $(CPPFLAGS) -I $(OBJ) -c -o $@ $<
 
-$(OBJ)/DataRecordRedef.c: test/DataRecord.xls test/ReDefine.h $(OBJ)/DataRecord.hpp $(DR_TOOLS)
-	cd $(OBJ) && bash ../tools/DataRecord.sh alias-hpp ../test/DataRecord.xls -I ../Include -I ../test
+$(OBJ)/DataRecordRedef.c: test/DataRecord.xlsx test/ReDefine.h $(OBJ)/DataRecord.hpp $(DR_TOOLS)
+	cd $(OBJ) && bash ../tools/DataRecord.sh alias-hpp ../test/DataRecord.xlsx -I ../Include -I ../test
 
 $(OBJ)/DataRecordRedef.o: $(OBJ)/DataRecordRedef.c
 	$(CPP) $(CPPFLAGS) -I $(OBJ) -I test -c -o $@ $<

@@ -4,7 +4,7 @@
 先頭のコメント部分はファイルの説明として扱う。
 =end
 
-require_relative 'DataRecord'
+# DataRecord.rb is read before this file: ekit run tools/DataRecord.rb,tools/DataRecord-mkAlias.rb ...
 
 # DaraRecord の Alias テーブル出力クラス
 class DataRecordCHeader < DataRecord
@@ -33,8 +33,8 @@ class DataRecordCHeader < DataRecord
     halias  = Array.new
     toAlias = Hash.new
     toParam = Hash.new
-    STDIN.each do |str|
-      str.chop!()
+    while (str = Core.gets)          # a line of the standard input, without the new line
+      next if str.empty?
       arry = str.split(/:/)
       hparam.push(arry[0])
       halias.push(arry[1])
@@ -93,7 +93,7 @@ class DataRecordCHeader < DataRecord
   end
 end
 
-if $0 == __FILE__ then
+if data_record_main?(__FILE__) then
   app = DataRecordCHeader.new
   case ARGV.shift()
   when 'make' then

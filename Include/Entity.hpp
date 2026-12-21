@@ -444,7 +444,7 @@ namespace MyEntity
 
     template<typename T> void copyArray(T * dst, size_t dst_cnt, const T * src, size_t src_cnt)
     {
-        int len=dst_cnt;
+        size_t len=dst_cnt;
         if(src_cnt<len)
         {
             len = src_cnt;
@@ -1188,6 +1188,8 @@ namespace MyEntity
 
     template<typename T> void SimpleAllocator<T>::deallocate(T* p, size_t num)
     {
+        (void)p;        /* the memory is not given back: init() frees all */
+        (void)num;
     }
 
     template<typename T> void SimpleAllocator<T>::init(void)

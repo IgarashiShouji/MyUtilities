@@ -140,6 +140,7 @@ size_t getFirstIndex(const unsigned char * const list[], const unsigned char lis
 size_t getListSize(const unsigned char * const list[], const unsigned char list_sz[], unsigned short count, unsigned char pos, unsigned char target)
 {
     size_t result = 0;
+    (void)list_sz;      /* not used: the sizes of the items are not checked against pos */
     if(list[0][pos] == target)
     {
         if(list[count-1][pos] != target)
@@ -563,7 +564,7 @@ void * SimpleAlloc_new(size_t buff[], size_t count, size_t byte_size)
     return NULL;
 }
 
-void RecCtrl_init(struct DataRecordCtrol * obj, union DWord * buff, const size_t * ids, const size_t * fmt, const size_t * cnt)
+void RecCtrl_init(struct DataRecordCtrol * obj, union DWord * buff, const size_t * ids, const size_t * fmt, const size_t cnt[8])
 {
     obj->buff = buff;
     obj->ids  = ids;

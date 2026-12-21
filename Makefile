@@ -4,13 +4,14 @@
 #   make          the test application (tester.exe), then ./tester.exe
 #   make lib      libUtilities.a
 #   make document doxygen (Documents/doxygen) and RDoc of the tools (Documents/rdoc)
+#   make check-embedded  compile the library with avr-gcc and arm-none-eabi-gcc (test/embedded.sh)
 #   make clean
 #
 # Include/   headers: MyUtilities.h (C), Entity.hpp (C++, C headers only), EntityPC.hpp (PC),
 #            MyConsole.h (escape codes of a terminal)
 # Source/    sources of the library
 # tools/     code generators (DataRecord*.rb, DataRecord.sh, mkMaskTable.rb); Ruby gem spreadsheet
-# test/      test.cpp and its data (DataRecord.xls, ReDefine.h)
+# test/      test.cpp and its data (DataRecord.xls, ReDefine.h); embedded.sh / embedded.cpp
 # Objects/   build outputs, also the code generated from test/DataRecord.xls
 #
 TARGET=tester.exe
@@ -28,13 +29,16 @@ CPP=g++
 AR=ar
 endif
 
-.PHONY: all lib document clean
+.PHONY: all lib document clean check-embedded
 
 all: $(TARGET)
 
 lib: libUtilities.a
 
 document: Documents/doxygen/index.html Documents/rdoc/index.html
+
+check-embedded:
+	sh test/embedded.sh
 
 clean:
 	rm -rf $(TARGET) libUtilities.a $(OBJ)

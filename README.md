@@ -75,7 +75,7 @@ The escape codes of a terminal (`scrClear`, `fontRed`, ...) are in `MyConsole.h`
 | `Include/EntityPC.hpp` | C++ classes for a PC (threads and timers of the C++ library) |
 | `Include/MyConsole.h`, `Source/MyConsole.c` | escape codes of a terminal (PC) |
 | `tools/` | code generators: `DataRecord.sh` and `DataRecord*.rb` (data records from an Excel sheet), `mkMaskTable.rb` |
-| `test/` | `test.cpp` (the test application) and its data (`DataRecord.xls`, `ReDefine.h`) |
+| `test/` | `test.cpp` (the test application) and its data (`DataRecord.xls`, `ReDefine.h`); `embedded.sh`, `embedded.cpp` (compile check for microcontrollers) |
 | `Objects/` | build outputs, also the code generated from `test/DataRecord.xls` (not in git) |
 
 ## Build
@@ -88,7 +88,9 @@ The escape codes of a terminal (`scrClear`, `fontRed`, ...) are in `MyConsole.h`
 ~~~
 
 * Microcontrollers: add the files to the project of the microcontroller (`Include/` in the include path).
-  Checked with avr-gcc (AVR) and arm-none-eabi-gcc (ARM Cortex-M); 78K0R is not checked yet.
+  `make check-embedded` (`test/embedded.sh`) compiles `MyUtilities.c` (C90) and `Entity.cpp` / `Entity.hpp`
+  (no C++ library, no exceptions) with the cross compilers found in `PATH`, with `-Wall -Wextra -Werror`:
+  avr-gcc (ATmega328P), arm-none-eabi-gcc (Cortex-M0+, M4, M33). 78K0R is not checked yet.
 
 * Data records from an Excel sheet (in the output directory):
 ~~~

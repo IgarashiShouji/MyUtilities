@@ -90,7 +90,10 @@ The escape codes of a terminal (`scrClear`, `fontRed`, ...) are in `MyConsole.h`
 * Microcontrollers: add the files to the project of the microcontroller (`Include/` in the include path).
   `make check-embedded` (`test/embedded.sh`) compiles `MyUtilities.c` (C90) and `Entity.cpp` / `Entity.hpp`
   (no C++ library, no exceptions) with the cross compilers found in `PATH`, with `-Wall -Wextra -Werror`:
-  avr-gcc (ATmega328P), arm-none-eabi-gcc (Cortex-M0+, M4, M33). 78K0R is not checked yet.
+  avr-gcc (ATmega328P), arm-none-eabi-gcc (Cortex-M0+, M4, M33).
+  78K0R: `MyUtilities.c` and `MyConsole.c` are compiled by hand with CC78K0R V2.10 / V2.12 / V2.13 (no C++)
+  with `-w2`: 0 errors; the warnings left are W0714 (register variables), W0760 (double is single in the
+  stdlib.h of the compiler), W0615 (the end of `_getIndexArray` after its return) and W0851 (alignment).
 
 * Data records from an Excel sheet (.xlsx), with ekit (in the output directory):
 ~~~

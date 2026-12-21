@@ -137,7 +137,7 @@ size_t getFirstIndex(const unsigned char * const list[], const unsigned char lis
     return result;
 }
 
-size_t getListSize(const unsigned char * const list[], const unsigned char list_sz[], unsigned short count, unsigned char pos, unsigned char target)
+size_t getListSize(const unsigned char * const list[], const unsigned char list_sz[], const size_t count, const size_t pos, const unsigned char target)
 {
     size_t result = 0;
     (void)list_sz;      /* not used: the sizes of the items are not checked against pos */
@@ -874,7 +874,7 @@ void RecCtrl_setListFloat(const struct DataRecordCtrol * rec, const size_t * lis
                 if(list[idx] == key)
                 {
                     union DWord * item = RecCtrl_get(rec, key);
-                    item->data = data[idx];
+                    item->value = data[idx];
                     list = &(list[idx]);
                     data = &(data[idx]);
                     size -= idx;

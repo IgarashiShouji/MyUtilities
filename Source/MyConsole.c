@@ -1,3 +1,15 @@
+/**
+ * escape codes of a terminal (VT100 / ANSI)
+ *
+ * @file MyConsole.c
+ * @brief escape codes of a terminal (for a PC)
+ * @author Shouji, Igarashi
+ *
+ * (c) 2018 Shouji, Igarashi.
+ */
+
+#include "MyConsole.h"
+
 /* font attribute */
 const char fontReset[]          = "\033[0m";
 const char fontBold[]           = "\033[1m";

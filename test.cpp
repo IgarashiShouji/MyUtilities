@@ -1,4 +1,5 @@
 #include "EntityPC.hpp"
+#include "MyConsole.h"
 #include "DataRecord.hpp"
 
 #include <iostream>

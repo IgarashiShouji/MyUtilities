@@ -25,8 +25,8 @@ $(TARGET): test.cpp DataRecord.o DataRecordRedef.o libUtilities.a Objects Docume
 	$(CPP) $(CPPFLAGS) -o $@ $< DataRecord.o -L ./ -lUtilities
 
 Documents/doxygen/index.html: Doxyfile Doxyfile.msys \
-						Source/Entity.cpp Include/Entity.hpp \
-						Source/MyUtilities.c Source/MyConsole.c Include/MyUtilities.h
+						Source/Entity.cpp Include/Entity.hpp Include/EntityPC.hpp \
+						Source/MyUtilities.c Source/MyConsole.c Include/MyUtilities.h Include/MyConsole.h
 	bash --norc doxygen.sh
 
 Documents/rdoc/index.html: *.rb
@@ -49,7 +49,7 @@ Objects/%.o: Source/%.c
 
 Objects/Entity.o: Source/Entity.cpp Include/Entity.hpp
 Objects/MyUtilities.o: Source/MyUtilities.c Include/MyUtilities.h
-Objects/MyConsole.o: Source/MyConsole.c Include/MyUtilities.h
+Objects/MyConsole.o: Source/MyConsole.c Include/MyConsole.h
 
 DataRecord.hpp: DataRecord.xls DataRecord.rb
 	bash DataRecord.sh hpp

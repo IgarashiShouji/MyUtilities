@@ -42,6 +42,7 @@ The revision is `MAJOR.MINOR.PATCH`, in `Include/MyUtilities.h` (e.g. 0.01.00):
 
 `Entity.hpp` uses only C headers (`stddef.h`, `string.h`), so a compiler for a microcontroller without the C++ library
 (e.g. avr-gcc) can use it. The PC parts, which need the C++ library (threads, timers), are in `EntityPC.hpp`.
+The escape codes of a terminal (`scrClear`, `fontRed`, ...) are in `MyConsole.h` / `MyConsole.c`, apart from the C library `MyUtilities.h`.
 
 * C libiraris list
 

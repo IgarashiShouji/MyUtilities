@@ -3,6 +3,23 @@
 This is embedded  utilities for C/C++.<br>
 Detail is see document of doxygen.
 
+## Revision
+
+The revision is `MAJOR.MINOR.PATCH`, in `Include/MyUtilities.h`:
+
+~~~c
+#define MY_UTILITIES_REVISION       "0.01.00"
+#define MY_UTILITIES_REVISION_NUM   100L        /* MAJOR * 10000 + MINOR * 100 + PATCH */
+~~~
+
+| Revision | Branch | Contents |
+| --- | --- | --- |
+| 0.01.xx | `R0.01.xx` | reorganisation into embedded and PC parts ([#2](https://github.com/IgarashiShouji/MyUtilities/issues/2)) |
+| 1.00.00 | `master` | the first revision after the reorganisation |
+
+- Each commit raises `PATCH` and has the issue number in its subject: `Rev0.01.01(#2): ...`.
+- The commits before 0.01.00 have no revision.
+
 ## Basic Design
 
 * File Dependence

@@ -13,6 +13,11 @@
 
 #include <stdlib.h>
 
+/* revision of MyUtilities: MAJOR.MINOR.PATCH
+   0.01.xx: the reorganisation into embedded and PC parts (issue #2); 1.00.00 when it is done */
+#define MY_UTILITIES_REVISION       "0.01.00"
+#define MY_UTILITIES_REVISION_NUM   100L        /* MAJOR * 10000 + MINOR * 100 + PATCH */
+
 /* 16/32 bit Architecture */
 /* unsigned char  :  8 bit */
 /* unsigned short : 16 bit */

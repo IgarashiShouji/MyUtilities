@@ -1,4 +1,4 @@
-#include "Entity.hpp"
+#include "EntityPC.hpp"
 #include "DataRecord.hpp"
 
 #include <iostream>
@@ -907,7 +907,7 @@ static bool testStage6(void)
 static bool testStage7(void)
 {
     cout << "test Stage 7: " << endl;
-    class TestUnit: public MyEntity::TimerHandler
+    class TestUnit
     {
     private:
         std::vector<size_t> timer;
@@ -922,7 +922,7 @@ static bool testStage7(void)
         }
         void main(void)
         {
-            MyEntity::OneShotTimerEventer to_eventer( this->timer, *this );
+            MyEntity::OneShotTimerEventer to_eventer( this->timer, [this](size_t idx) { this->handler(idx); } );
             std::this_thread::sleep_for( std::chrono::milliseconds( 20 ) );
             to_eventer.restart();
             std::this_thread::sleep_for( std::chrono::milliseconds( 100 ) );
@@ -934,10 +934,10 @@ static bool testStage7(void)
             std::this_thread::sleep_for( std::chrono::milliseconds( 1050 ) );
             to_eventer.restart();
         }
-        virtual void handler(unsigned int idx)
+        void handler(size_t idx)
         {
             static const char * msg[] { "TO0", "TO1", "TO2", "TO3" };
-            printf("%d: %s\n", idx, msg[idx]);
+            printf("%zu: %s\n", idx, msg[idx]);
         }
     };
     TestUnit test;

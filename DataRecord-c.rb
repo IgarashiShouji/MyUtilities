@@ -322,7 +322,7 @@ class DataRecordCTable < DataRecord
 end
 
 if $0 == __FILE__ then
-  if !File.exists?(ARGV[0]) then
+  if !File.exist?(ARGV[0]) then
     print "File Not Found!"
     exit -1
   end

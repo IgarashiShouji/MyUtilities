@@ -38,6 +38,10 @@ The revision is `MAJOR.MINOR.PATCH`, in `Include/MyUtilities.h` (e.g. 0.01.00):
 | class CalcCRC16                                        | Calculate of crc16 |
 | class DataRecord                                       | Data Item continar |
 | class DataRecordStream                                 | data stream on data record |
+| class OneShotTimerEventer (`EntityPC.hpp`)             | one shot timers on a thread (PC only) |
+
+`Entity.hpp` uses only C headers (`stddef.h`, `string.h`), so a compiler for a microcontroller without the C++ library
+(e.g. avr-gcc) can use it. The PC parts, which need the C++ library (threads, timers), are in `EntityPC.hpp`.
 
 * C libiraris list
 

@@ -97,7 +97,7 @@ if $0 == __FILE__ then
   app = DataRecordCHeader.new
   case ARGV.shift()
   when 'make' then
-    if !File.exists?(ARGV[0]) then
+    if !File.exist?(ARGV[0]) then
       print "File Not Found!"
       exit -1
     end
